@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Himanchal Study Point</title>
+<style>
+:root{--navy:#153b70;--blue:#286eb3;--bg:#f3f6fb;--line:#dfe7f1}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#172235;font-family:system-ui,sans-serif;line-height:1.55}
+header{background:linear-gradient(130deg,#153b70,#2877bd);color:white;padding:28px 18px 42px}
+.wrap{max-width:960px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{border:1px solid #ffffff80;border-radius:20px;padding:4px 11px;font-size:13px}
+h1{font-size:clamp(28px,5vw,44px);margin:28px 0 6px}main{max-width:960px;margin:-20px auto 35px;padding:0 15px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:17px;box-shadow:0 6px 20px #16385a0c}
+h2{margin:0 0 13px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.subject,.tab,.choice{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#f9fbfe;padding:12px;color:#172235}
+.subject{text-align:left}.subject.active,.subject:hover{border-color:var(--blue);background:#eaf3ff}.emoji{display:block;font-size:25px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tab{padding:8px 12px}.tab.active{background:var(--navy);color:white}
+.content{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:100px}
+.muted,small{color:#65748a}.choice{display:block;width:100%;text-align:left;margin:7px 0;background:white}
+footer{text-align:center;color:#65748a;padding:16px;font-size:13px}
+</style></head><body>
+<header><div class="wrap"><div class="top"><strong>📘 Himanchal Study Point</strong><span class="tag">बिहार बोर्ड • कक्षा 10 • 2027</span></div>
+<h1>पढ़ो, समझो और आगे बढ़ो!</h1><div>नोट्स, प्रश्न-उत्तर और अभ्यास के लिए एक सरल अध्ययन वेबसाइट।</div></div></header>
+<main><section class="panel"><h2>अपना विषय चुनें</h2><div class="grid" id="subjects"></div></section>
+<section class="panel"><h2 id="heading">विज्ञान — नोट्स</h2><div class="tabs">
+<button class="tab active" data-tab="notes">नोट्स</button><button class="tab" data-tab="qa">प्रश्न-उत्तर</button><button class="tab" data-tab="quiz">MCQ टेस्ट</button><button class="tab" data-tab="papers">मॉडल पेपर</button></div><div class="content" id="content" aria-live="polite"></div></section>
+<section class="panel"><h2>हमारे बारे में</h2><p>यह विद्यार्थियों के लिए शुरुआती अध्ययन पोर्टल है। अध्यायवार सामग्री जाँचकर धीरे-धीरे जोड़ी जाएगी।</p><small>इस डेमो में नाम, फोन नंबर या पासवर्ड माँगने वाला कोई फॉर्म नहीं है।</small></section></main>
+<footer>© 2026 Himanchal Study Point</footer>
+<script>
+const subjects=[
+{name:"हिंदी",icon:"📖",chapters:["नमूना अध्याय 1","नमूना अध्याय 2"]},
+{name:"अंग्रेजी",icon:"📚",chapters:["Sample Chapter 1","Sample Chapter 2"]},
+{name:"गणित",icon:"➗",chapters:["वास्तविक संख्याएँ","बहुपद","दो चर वाले रैखिक समीकरण"]},
+{name:"विज्ञान",icon:"🔬",chapters:["रासायनिक अभिक्रियाएँ एवं समीकरण","अम्ल, क्षारक एवं लवण","धातु एवं अधातु"]},
+{name:"संस्कृत",icon:"📝",chapters:["नमूना अध्याय 1","नमूना अध्याय 2"]},
+{name:"सामाजिक विज्ञान",icon:"🌍",chapters:["इतिहास","भूगोल","नागरिक शास्त्र"]}];
+let selected="विज्ञान",tab="notes";
+function drawSubjects(){const box=document.getElementById("subjects");box.innerHTML="";subjects.forEach(s=>{const b=document.createElement("button");b.className="subject"+(selected===s.name?" active":"");b.innerHTML=`<span class="emoji">${s.icon}</span><b>${s.name}</b><br><small>${s.chapters.length} नमूना अध्याय</small>`;b.onclick=()=>{selected=s.name;drawSubjects();drawContent()};box.appendChild(b)})}
+function drawContent(){const labels={notes:"नोट्स",qa:"प्रश्न-उत्तर",quiz:"MCQ टेस्ट",papers:"मॉडल पेपर"};document.getElementById("heading").textContent=selected+" — "+labels[tab];document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const c=document.getElementById("content"),chapters=subjects.find(s=>s.name===selected).chapters;
+if(tab==="notes")c.innerHTML="<b>अध्याय सूची</b><ul>"+chapters.map(x=>`<li>${x} — <span class="muted">नोट्स जल्द जोड़े जाएँगे</span></li>`).join("")+"</ul><small>यह नमूना सूची है, पूरी आधिकारिक सूची नहीं।</small>";
+if(tab==="qa")c.innerHTML="<b>प्रश्न-उत्तर</b><p>इस विषय के अध्यायवार प्रश्न और उत्तर यहाँ जोड़े जाएँगे।</p>";
+if(tab==="papers")c.innerHTML="<b>मॉडल पेपर</b><p>अभ्यास के लिए मॉडल पेपर यहाँ उपलब्ध होंगे। प्रकाशित करने से पहले सामग्री की जाँच होगी।</p>";
+if(tab==="quiz"){c.innerHTML='<b>नमूना MCQ: नियमित अभ्यास से क्या लाभ होता है?</b><button class="choice" data-a="yes">A. समझ मजबूत होती है</button><button class="choice" data-a="no">B. पढ़ाई की जरूरत नहीं रहती</button><button class="choice" data-a="no">C. बिना समझे उत्तर याद होते हैं</button><p id="feedback" class="muted" aria-live="polite"></p>';c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>document.getElementById("feedback").textContent=b.dataset.a==="yes"?"सही जवाब! नियमित अभ्यास से समझ मजबूत होती है।":"फिर कोशिश करो। सही उत्तर A है।")}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawContent()});drawSubjects();drawContent();
+</script></body></html>
